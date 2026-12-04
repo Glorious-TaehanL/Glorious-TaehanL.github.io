@@ -1,6 +1,8 @@
 main:
   - title: Posts
     url: /
+  - title: AI-NEWS
+    url: /ai-news/
   - title: Tags
     url: /tags/
   - title: About

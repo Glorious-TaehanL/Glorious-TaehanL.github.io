@@ -41,7 +41,16 @@ kramdown:
 paginate: 8
 paginate_path: /page:num/
 include: [_pages]
-exclude: [README.md, vendor]
+exclude: [README.md, AI_NEWS_GUIDE.md, vendor]
+
+# Daily AI news lives in its own collection so it stays out of the main post list.
+collections:
+  news:
+    output: true
+    permalink: /ai-news/:name/
+
+feed:
+  collections: [news]
 
 plugins:
   - jekyll-remote-theme
@@ -66,6 +75,16 @@ defaults:
       toc_label: Contents
       share: false
       related: true
+  - scope: { path: "", type: news }
+    values:
+      layout: single
+      author_profile: true
+      show_date: true
+      read_time: false
+      toc: true
+      toc_sticky: true
+      toc_label: 목차
+      share: false
   - scope: { path: "_pages", type: pages }
     values:
       layout: single
