@@ -1,25 +1,74 @@
+# ── 사이트 기본 정보 ─────────────────────────────
 title: Glorious-TaehanL
+subtitle: dev log
+name: Taehan Lee
 description: 개발하며 배운 것을 기록합니다.
-author: Taehan Lee
 url: https://glorious-taehanl.github.io
 baseurl: ""
-lang: ko
+repository: Glorious-TaehanL/Glorious-TaehanL.github.io
+locale: ko-KR
 timezone: Asia/Seoul
-github_username: Glorious-TaehanL
 
+# ── 테마 (Minimal Mistakes) ──────────────────────
+remote_theme: mmistakes/minimal-mistakes@4.28.1
+# 스킨: default, air, aqua, contrast, dark, dirt, neon, mint, plum, sunrise
+minimal_mistakes_skin: dark
+search: true
+breadcrumbs: false
+words_per_minute: 400
+date_format: "%Y.%m.%d"
+
+# ── 사이드바 프로필 ──────────────────────────────
+author:
+  name: Taehan Lee
+  avatar: https://github.com/Glorious-TaehanL.png
+  bio: 개발하며 배운 것을 기록합니다.
+  links:
+    - label: GitHub
+      icon: fab fa-fw fa-github
+      url: https://github.com/Glorious-TaehanL
+
+footer:
+  links:
+    - label: GitHub
+      icon: fab fa-fw fa-github
+      url: https://github.com/Glorious-TaehanL
+
+# ── 빌드 설정 ────────────────────────────────────
 permalink: /posts/:title/
 markdown: kramdown
 highlighter: rouge
 kramdown:
   input: GFM
+paginate: 8
+paginate_path: /page:num/
+include: [_pages]
+exclude: [README.md, vendor]
 
 plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+  - jekyll-paginate
   - jekyll-feed
-  - jekyll-seo-tag
   - jekyll-sitemap
+
+tag_archive:
+  type: liquid
+  path: /tags/
 
 defaults:
   - scope: { path: "", type: posts }
-    values: { layout: post }
-
-exclude: [README.md, vendor]
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      show_date: true
+      toc: true
+      toc_sticky: true
+      toc_label: 목차
+      share: false
+      related: true
+  - scope: { path: "_pages", type: pages }
+    values:
+      layout: single
+      author_profile: true

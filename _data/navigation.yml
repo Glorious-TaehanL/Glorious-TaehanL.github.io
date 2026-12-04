@@ -1,0 +1,7 @@
+main:
+  - title: 글
+    url: /
+  - title: 태그
+    url: /tags/
+  - title: 소개
+    url: /about/

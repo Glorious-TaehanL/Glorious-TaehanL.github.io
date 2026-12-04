@@ -32,10 +32,14 @@ GitHub Pages 와 같은 Jekyll 3.10 으로 빌드한다. (이 맥의 Homebrew Ru
 
 ## 구조
 
+테마는 [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) 를 `remote_theme` 로 쓴다(레이아웃·CSS 는 레포에 없다).
+
 | 경로 | 역할 |
 |---|---|
-| `_config.yml` | 사이트 제목·설명·주소 |
+| `_config.yml` | 사이트 제목·설명, 테마 스킨(`minimal_mistakes_skin`), 사이드바 프로필 |
 | `_posts/` | 글 |
-| `_layouts/` | 페이지 틀 (default / post / page) |
-| `assets/css/style.css` | 스타일 (라이트·다크 자동) |
-| `about.md`, `tags.html` | 소개, 태그 페이지 |
+| `_pages/` | 소개, 태그, 404 |
+| `_data/navigation.yml` | 상단 메뉴 |
+| `assets/img/` | 글에 넣을 이미지 |
+
+글 하나에서 목차를 끄려면 front matter 에 `toc: false` 를 넣는다.
