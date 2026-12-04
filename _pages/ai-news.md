@@ -7,6 +7,8 @@ entries_layout: list
 sort_by: date
 sort_order: reverse
 author_profile: true
+classes: section-index
 ---
 
-매일 아침 AI 업계 소식을 모아 한글로 요약합니다. 항목마다 원문 링크가 있습니다.
+Daily AI/ML engineering news, summarized in Korean with links to the original sources.
+{: .section-desc}

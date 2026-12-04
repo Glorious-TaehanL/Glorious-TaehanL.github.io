@@ -7,6 +7,8 @@ entries_layout: list
 sort_by: date
 sort_order: reverse
 author_profile: true
+classes: section-index
 ---
 
-AX(AI 전환) 작업을 하며 정리한 설계 문서와 가이드입니다.
+Design docs and guides from AI transformation (AX) work.
+{: .section-desc}

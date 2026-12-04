@@ -18,3 +18,21 @@ $right-sidebar-width-wide: 260px;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+
+// AI-NEWS / AX-DOCS index pages: make the page heading match the
+// "Recent Posts" heading on the home page instead of a full-size title.
+.section-index {
+  .page__title {
+    margin: 1.414em 0 0.5em;
+    padding-bottom: 0.5em;
+    font-size: $type-size-5;
+    color: $muted-text-color;
+    border-bottom: 1px solid $border-color;
+  }
+
+  .section-desc {
+    margin: 0 0 1.5em;
+    font-size: $type-size-6;
+    color: $muted-text-color;
+  }
+}
