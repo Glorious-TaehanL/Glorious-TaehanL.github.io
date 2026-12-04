@@ -1,78 +1,83 @@
 ---
-title: "Notes on \"The Big List of Slop\""
+title: "\"The Big List of Slop\"를 읽고"
 date: 2026-12-04 16:50:00 +0900
 tags: [ai, code-review, code-quality]
+toc_label: 목차
 ---
 
-[The Big List of Slop](https://ohadravid.github.io/posts/2026-11-list-of-slop/), published on Ohad Ravid's blog *Tea and Bits* on November 30, 2026, is a ranked catalogue of patterns that show up in LLM-written code, each with a "treatment". These are my notes on it: what I think the list is really saying, and what I want to do differently when I write and review code with an AI assistant.
+[The Big List of Slop](https://ohadravid.github.io/posts/2026-11-list-of-slop/)은 2026년 11월 30일 Ohad Ravid의 블로그 *Tea and Bits*에 올라온 글입니다. LLM이 쓴 코드에서 자주 보이는 패턴을 순위를 매겨 모으고, 패턴마다 "처방"을 붙였습니다. 이 글은 그 목록을 읽고 정리한 메모입니다. 목록이 실제로 말하는 것이 무엇인지, 그리고 AI 도구와 함께 코드를 쓰고 리뷰할 때 무엇을 다르게 할지를 적었습니다.
 
-## What the article says
+## 원문 요약
 
-The post opens with a definition that does most of the work:
+글은 정의 하나로 시작하고, 이 정의가 글 전체를 끌고 갑니다.
 
 > Slop: code (or any writing) that is statistically likely but provides no value.
+>
+> (slop: 통계적으로 그럴듯하지만 아무 가치도 주지 않는 코드, 또는 글)
 
-It then lists nine patterns (one has a sub-variant). Each gets two ratings: how machine-made it looks, and how much damage it does, from "meh" through "hazardous" to "ticking time bomb".
+이어서 패턴 9가지를 나열합니다(그중 하나에는 변종이 딸려 있습니다). 패턴마다 등급이 두 개 붙습니다. 하나는 얼마나 기계가 쓴 티가 나는지이고, 다른 하나는 얼마나 해로운지입니다. 해로움은 "그저 그런 수준", "위험", "시한폭탄" 세 단계입니다.
 
-| Pattern | In short | Harm rating |
+| 패턴 | 요약 | 해로움 |
 |---|---|---|
-| MacGyver Class | A low-level primitive cobbled together from common parts, such as a socket plus a lock, with no clear purpose | Time bomb |
-| Validate, Don't Parse | Re-checking a property the code just established instead of putting it in a type | Meh |
-| Load-bearing Façade | A wrapper that survives a refactor only because tests still call it | Meh |
-| Paranoia-Driven Tests | Tests asserting that unrelated or impossible things do not happen | Hazardous |
-| Insanity-Driven Tests | Tests asserting log lines and metric calls | Hazardous |
-| Sneaky Dict Side Dish | An untyped dict smuggled alongside the real return value | Time bomb |
-| Thesaurus-Oriented Naming | `Nexus`, `Conduit`, `Junction` where `Connection` would do | Hazardous |
-| Pinching Keystrokes | Private abbreviations such as `import json as j` | Meh |
-| Parsing XML with Regexes | Regexes and chained `replace` calls on structured formats | Hazardous |
-| Disposable Reusable Closure | A named, documented, tested abstraction that is used exactly once | Hazardous |
+| MacGyver Class | 소켓과 락처럼 흔한 부품을 이어 붙인, 목적이 불분명한 저수준 클래스 | 시한폭탄 |
+| Validate, Don't Parse | 방금 보장한 성질을 타입에 담지 않고 다시 검사한다 | 그저 그런 수준 |
+| Load-bearing Façade | 리팩터링 뒤에도 테스트가 호출한다는 이유만으로 살아남은 래퍼 | 그저 그런 수준 |
+| Paranoia-Driven Tests | 관계없거나 일어날 수 없는 일이 "일어나지 않음"을 확인하는 테스트 | 위험 |
+| Insanity-Driven Tests | 로그 문구와 메트릭 호출을 확인하는 테스트 | 위험 |
+| Sneaky Dict Side Dish | 진짜 반환값 옆에 타입 없는 dict를 슬쩍 끼워 반환한다 | 시한폭탄 |
+| Thesaurus-Oriented Naming | `Connection`이면 될 자리에 `Nexus`, `Conduit`, `Junction` | 위험 |
+| Pinching Keystrokes | `import json as j` 같은 혼자만 아는 축약 | 그저 그런 수준 |
+| Parsing XML with Regexes | 구조화된 형식을 정규식과 `replace` 연쇄로 다룬다 | 위험 |
+| Disposable Reusable Closure | 이름과 문서와 테스트까지 갖췄지만 딱 한 번 쓰이는 추상화 | 위험 |
 
-The author also notes that the post itself, code and prose, was written without an LLM.
+저자는 이 글의 코드와 문장을 LLM 없이 직접 썼다고 밝혀 두었습니다.
 
-## Insights
+## 인사이트
 
-### Slop is not wrong code
+### slop은 틀린 코드가 아니다
 
-Every line of slop is plausible, which is why it gets through review. The sortedness check after building a sorted list is correct. The test that a sum is not 5 passes. The definition puts the problem where it belongs: the code is *likely* but pays for nothing. Its cost lands on whoever reads, runs and maintains it later.
+slop은 한 줄 한 줄이 그럴듯합니다. 그래서 리뷰를 통과합니다. 정렬된 리스트를 만든 직후에 정렬 여부를 검사하는 코드는 옳습니다. 합이 5가 아님을 확인하는 테스트는 통과합니다. 원문의 정의는 문제를 정확한 자리에 놓습니다. 코드는 *그럴듯할* 뿐 아무것도 벌어 오지 않고, 비용은 나중에 그 코드를 읽고 돌리고 유지보수하는 사람이 치릅니다.
 
-That changes what review is for. "Is this correct?" does not catch slop. "What would break if I deleted this?" does.
+그러면 리뷰에서 던질 질문이 달라집니다. "이 코드가 맞는가?"로는 slop을 걸러 내지 못합니다. "이걸 지우면 무엇이 깨지는가?"라고 물어야 걸립니다.
 
-### Almost none of it is new
+### 새로운 것은 거의 없다
 
-Not-invented-here classes, dict soup, change-detector tests (Google's testing blog wrote about them in 2015) and regexes on XML all predate LLMs. The article says so itself when it points out that `Mock.assert_not_called` has been in Python since 3.5.
+직접 만든 바퀴(NIH) 클래스, dict 범벅, 변경 감지 테스트, XML을 정규식으로 파싱하기는 모두 LLM보다 오래됐습니다. 변경 감지 테스트는 Google 테스팅 블로그가 2015년에 이미 다뤘습니다. 원문도 `Mock.assert_not_called`가 Python 3.5부터 있었다고 짚습니다.
 
-What changed is the price. Writing a pointless wrapper, with a docstring and a test, used to take a person twenty minutes, and that effort filtered most of them out. Now it costs nothing to produce, so the filter has to come from the reviewer.
+달라진 것은 가격입니다. 쓸모없는 래퍼에 docstring과 테스트까지 붙이려면 예전에는 사람이 20분쯤 써야 했고, 그 수고가 대부분을 걸러 냈습니다. 지금은 만드는 데 비용이 들지 않습니다. 그러니 거르는 일은 리뷰어가 해야 합니다.
 
-### Each pattern is an addition nobody asked for
+### 모든 패턴은 아무도 요구하지 않은 추가다
 
-Read the list as a whole and one shape repeats: a check, a wrapper, a test, a name or an abstraction that is defensible on its own and required by nothing. Nearly every treatment is the same too. Delete it, or fix the design that made it look necessary.
+목록 전체를 놓고 보면 같은 모양이 반복됩니다. 검사, 래퍼, 테스트, 이름, 추상화가 하나씩 더해지는데, 따로 보면 변호할 수 있지만 그것을 요구한 요구사항은 없습니다. 처방도 거의 같습니다. 지우거나, 그것이 필요해 보이게 만든 설계를 고칩니다.
 
-The author's line about tests applies to all of it:
+테스트에 대한 저자의 한 줄은 나머지 패턴에도 그대로 적용됩니다.
 
 > Each test must produce shareholder value. You are the shareholder.
+>
+> (모든 테스트는 주주 가치를 만들어야 한다. 그 주주는 당신이다.)
 
-### "Looks AI-written" and "is harmful" are separate axes
+### "AI가 쓴 티"와 "해로움"은 다른 축이다
 
-This is the part I found most useful. The untyped side-channel dict gets the *lowest* machine-made rating in the list and the *highest* harm rating. It looks like something a person in a hurry would write, and it is what the author most regrets shipping.
+가장 쓸모 있었던 대목입니다. 타입 없는 dict를 곁들여 반환하는 패턴은 목록에서 기계가 쓴 티가 *가장 덜* 나는 등급을 받았는데, 해로움은 *가장 높은* 등급입니다. 급한 사람이 썼을 법한 코드처럼 보이고, 저자가 운영에 내보낸 것을 가장 후회한다고 말하는 패턴입니다.
 
-So hunting for an "AI smell" is the wrong review habit. Code that looks obviously generated is often just fluff. The dangerous code looks ordinary.
+그래서 리뷰할 때 "AI 냄새"를 찾는 습관은 방향이 틀렸습니다. 누가 봐도 생성된 티가 나는 코드는 대개 군더더기일 뿐입니다. 위험한 코드는 평범해 보입니다.
 
-## What to watch for when developing
+## 개발할 때 주의할 점
 
-**Ask what requires each new thing.** A new class, closure or interface needs a second caller or a stated reason. If it has one caller, inline it.
+**새로 생긴 것마다 무엇이 그것을 요구하는지 묻는다.** 새 클래스, 클로저, 인터페이스에는 두 번째 호출자나 명시된 이유가 있어야 합니다. 호출하는 곳이 하나뿐이면 인라인합니다.
 
-**Put invariants in types, or drop the check.** Checking twice is not safer; it adds a second place to be wrong.
+**불변 조건은 타입에 담거나, 검사를 지운다.** 두 번 검사한다고 더 안전해지지 않습니다. 틀릴 수 있는 자리가 하나 더 생길 뿐입니다.
 
-**Do not return loose dicts next to real values.** Name the fields.
+**진짜 값 옆에 느슨한 dict를 붙여 반환하지 않는다.** 필드에 이름을 줍니다.
 
 ```python
-# Before: callers have to guess the keys
+# 전: 호출하는 쪽이 키를 추측해야 한다
 def process_order(order) -> tuple[int, dict]:
     ...
     return total, {"took_ms": took_ms, "skipped": skipped}
 
 
-# After: the shape is part of the signature
+# 후: 형태가 시그니처에 드러난다
 @dataclass(frozen=True)
 class OrderResult:
     total: int
@@ -83,24 +88,24 @@ class OrderResult:
 def process_order(order) -> OrderResult: ...
 ```
 
-**Hold tests to a standard.** A test should fail for a bug a user would notice and survive a refactor that changes no behaviour. Tests that assert log text, or that something unrelated did not happen, fail both ways round.
+**테스트에 기준을 둔다.** 테스트는 사용자가 알아챌 버그에서 실패해야 하고, 동작이 바뀌지 않는 리팩터링에서는 살아남아야 합니다. 로그 문구를 확인하거나 관계없는 일이 일어나지 않았음을 확인하는 테스트는 이 두 기준에 모두 어긋납니다.
 
-**Use a parser for structured data.** JSON, XML, URLs and SQL all have one. A regex here usually means the data arrived in the wrong shape somewhere upstream, and that is the thing to fix.
+**구조화된 데이터에는 파서를 쓴다.** JSON, XML, URL, SQL에는 모두 파서가 있습니다. 이런 자리에 정규식이 나왔다면 대개 데이터가 앞 단계 어딘가에서 잘못된 형태로 들어온 것이고, 고칠 곳은 거기입니다.
 
-**Name things with the plainest word.** Spell names out unless the abbreviation is one everybody already uses, like `np`.
+**이름은 가장 평범한 단어로 짓는다.** `np`처럼 누구나 이미 쓰는 축약이 아니면 풀어서 씁니다.
 
-**Clean up after refactors.** If a function is only still alive because its own test calls it, delete both.
+**리팩터링 뒤에는 정리한다.** 자기 테스트가 호출한다는 이유만으로 남아 있는 함수는 테스트와 함께 지웁니다.
 
-**Keep AI diffs small enough to actually read.** Review them as you would a pull request from a stranger, and write the rules above into the agent's instruction file so they apply before the code is generated rather than after.
+**AI가 만든 diff는 실제로 읽을 수 있는 크기로 유지한다.** 모르는 사람이 보낸 PR을 보듯 리뷰합니다. 위 규칙들은 에이전트 지침 파일에 적어 둡니다. 그래야 코드가 생성된 뒤가 아니라 생성되기 전에 적용됩니다.
 
-## Where I would be careful
+## 조심해서 적용할 부분
 
-Three of the rules need a boundary, in my view.
+제 생각에는 세 가지 규칙에 경계선이 필요합니다.
 
-- Validation at a trust boundary (user input, a network response, a file) is not slop. The article's target is re-checking what your own code just guaranteed.
-- A log line can be a contract. If an audit trail or an alert depends on it, testing it is reasonable.
-- "Always use the full name" is partly taste. The underlying rule is that a reader should not need a glossary.
+- 신뢰 경계(사용자 입력, 네트워크 응답, 파일)에서 하는 검증은 slop이 아닙니다. 원문이 겨냥하는 것은 내 코드가 방금 보장한 것을 다시 검사하는 일입니다.
+- 로그 한 줄이 계약일 때가 있습니다. 감사 기록이나 알림이 그 로그에 의존한다면 테스트하는 것이 합리적입니다.
+- "항상 전체 이름을 쓴다"에는 취향이 섞여 있습니다. 바탕에 있는 규칙은 읽는 사람에게 용어집이 필요하지 않아야 한다는 것입니다.
 
-## Takeaway
+## 맺으며
 
-The patterns will date as models change. The definition will not. Before merging anything, generated or not, I want to be able to say what it is for and what would break without it.
+패턴 목록은 모델이 바뀌면 낡을 것입니다. 정의는 낡지 않습니다. 생성된 코드든 아니든, 머지하기 전에 그것이 무엇을 위한 것이고 없으면 무엇이 깨지는지 말할 수 있어야 합니다.

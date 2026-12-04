@@ -1,0 +1,20 @@
+---
+# Overrides the theme's main.scss to widen the reading column.
+---
+
+@charset "utf-8";
+
+// Theme defaults: $max-width 1280px, $right-sidebar-width 300px.
+// A wider page and narrower side columns give the post body more room.
+$max-width: 1440px;
+$right-sidebar-width: 220px;
+$right-sidebar-width-wide: 260px;
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+
+// Korean text wraps badly when words are split mid-syllable-block.
+.page__content {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
