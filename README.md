@@ -1,26 +1,27 @@
 # Glorious-TaehanL.github.io
 
-https://glorious-taehanl.github.io — Jekyll 기반 블로그. `main` 에 푸시하면 GitHub Pages 가 자동으로 빌드·배포한다.
+https://glorious-taehanl.github.io — a Jekyll blog. Pushing to `main` makes GitHub Pages build and deploy it.
 
-## 글 쓰기
+## Writing a post
 
-`_posts/YYYY-MM-DD-영문-슬러그.md` 파일을 추가한다. 파일명의 슬러그가 주소(`/posts/영문-슬러그/`)가 된다.
+Add `_posts/YYYY-MM-DD-english-slug.md`. The slug becomes the URL (`/posts/english-slug/`).
 
 ```markdown
 ---
-title: 글 제목
+title: Post title
 date: 2026-12-04 16:30:00 +0900
-tags: [javascript, 회고]
+tags: [javascript, retrospective]
 ---
 
-본문 (첫 문단이 목록의 요약으로 쓰인다)
+Body (the first paragraph is used as the excerpt in the post list)
 ```
 
-- `date` 가 미래면 그 시각이 지나 다시 빌드될 때까지 게시되지 않는다.
-- 이미지는 `assets/img/` 에 넣고 `![설명](/assets/img/파일.png)` 로 쓴다.
-- 임시 글은 front matter 에 `published: false` 를 넣는다.
+- A post whose `date` is in the future is not published until a build runs after that time.
+- Put images in `assets/img/` and reference them as `![alt](/assets/img/file.png)`.
+- Add `published: false` to the front matter to keep a draft offline.
+- Add `toc: false` to turn off the table of contents for one post.
 
-## 로컬 미리보기
+## Local preview
 
 ```sh
 docker run --rm -p 4000:4000 -v "$PWD":/src:ro ruby:3.3 sh -c \
@@ -28,18 +29,16 @@ docker run --rm -p 4000:4000 -v "$PWD":/src:ro ruby:3.3 sh -c \
 # http://localhost:4000
 ```
 
-GitHub Pages 와 같은 Jekyll 3.10 으로 빌드한다. (이 맥의 Homebrew Ruby 4.0 은 네이티브 gem 컴파일이 안 돼 Docker 를 쓴다.)
+This builds with the same Jekyll 3.10 that GitHub Pages uses. (Homebrew Ruby 4.0 on this Mac cannot compile the native gems, hence Docker.)
 
-## 구조
+## Layout
 
-테마는 [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) 를 `remote_theme` 로 쓴다(레이아웃·CSS 는 레포에 없다).
+The theme is [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/), pulled in with `remote_theme`; layouts and CSS are not in this repo.
 
-| 경로 | 역할 |
+| Path | Purpose |
 |---|---|
-| `_config.yml` | 사이트 제목·설명, 테마 스킨(`minimal_mistakes_skin`), 사이드바 프로필 |
-| `_posts/` | 글 |
-| `_pages/` | 소개, 태그, 404 |
-| `_data/navigation.yml` | 상단 메뉴 |
-| `assets/img/` | 글에 넣을 이미지 |
-
-글 하나에서 목차를 끄려면 front matter 에 `toc: false` 를 넣는다.
+| `_config.yml` | Site title, theme skin (`minimal_mistakes_skin`), sidebar profile |
+| `_posts/` | Posts |
+| `_pages/` | About, tags, 404 |
+| `_data/navigation.yml` | Top menu |
+| `assets/img/` | Images for posts |

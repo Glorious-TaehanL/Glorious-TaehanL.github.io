@@ -1,4 +1,4 @@
-# Minimal Mistakes 4.28.1 의 UI 문구 (remote_theme 는 _data 를 가져오지 않아 복사해 둠)
+# UI strings from Minimal Mistakes 4.28.1 (remote_theme does not ship _data, so they are copied here)
 en: &DEFAULT_EN
   skip_links                 : "Skip links"
   skip_primary_nav           : "Skip to primary navigation"

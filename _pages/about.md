@@ -1,10 +1,10 @@
 ---
-title: 소개
+title: About
 permalink: /about/
 ---
 
-안녕하세요, **Taehan Lee** 입니다.
+Hi, I'm **Taehan Lee**.
 
-개발하며 배운 것과 삽질한 기록을 남기는 공간입니다.
+This is where I keep notes on what I learn while building software.
 
 - GitHub: [@Glorious-TaehanL](https://github.com/Glorious-TaehanL)

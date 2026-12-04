@@ -1,23 +1,23 @@
-# ── 사이트 기본 정보 ─────────────────────────────
+# ── Site ─────────────────────────────────────────
 title: Glorious-TaehanL
 subtitle: dev log
 name: Taehan Lee
 url: https://glorious-taehanl.github.io
 baseurl: ""
 repository: Glorious-TaehanL/Glorious-TaehanL.github.io
-locale: ko-KR
+locale: en-US
 timezone: Asia/Seoul
 
-# ── 테마 (Minimal Mistakes) ──────────────────────
+# ── Theme (Minimal Mistakes) ─────────────────────
 remote_theme: mmistakes/minimal-mistakes@4.28.1
-# 스킨: default, air, aqua, contrast, dark, dirt, neon, mint, plum, sunrise
+# Skins: default, air, aqua, contrast, dark, dirt, neon, mint, plum, sunrise
 minimal_mistakes_skin: dark
 search: true
 breadcrumbs: false
 words_per_minute: 400
 date_format: "%Y.%m.%d"
 
-# ── 사이드바 프로필 ──────────────────────────────
+# ── Sidebar profile ──────────────────────────────
 author:
   name: Taehan Lee
   avatar: https://github.com/Glorious-TaehanL.png
@@ -32,7 +32,7 @@ footer:
       icon: fab fa-fw fa-github
       url: https://github.com/Glorious-TaehanL
 
-# ── 빌드 설정 ────────────────────────────────────
+# ── Build ────────────────────────────────────────
 permalink: /posts/:title/
 markdown: kramdown
 highlighter: rouge
@@ -63,7 +63,7 @@ defaults:
       show_date: true
       toc: true
       toc_sticky: true
-      toc_label: 목차
+      toc_label: Contents
       share: false
       related: true
   - scope: { path: "_pages", type: pages }
