@@ -1,0 +1,25 @@
+title: Glorious-TaehanL
+description: 개발하며 배운 것을 기록합니다.
+author: Taehan Lee
+url: https://glorious-taehanl.github.io
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+github_username: Glorious-TaehanL
+
+permalink: /posts/:title/
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude: [README.md, vendor]
