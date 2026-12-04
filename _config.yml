@@ -48,6 +48,9 @@ collections:
   news:
     output: true
     permalink: /ai-news/:name/
+  ax:
+    output: true
+    permalink: /ax-docs/:name/
 
 feed:
   collections: [news]
@@ -76,6 +79,16 @@ defaults:
       share: false
       related: true
   - scope: { path: "", type: news }
+    values:
+      layout: single
+      author_profile: true
+      show_date: true
+      read_time: false
+      toc: true
+      toc_sticky: true
+      toc_label: 목차
+      share: false
+  - scope: { path: "", type: ax }
     values:
       layout: single
       author_profile: true

@@ -3,6 +3,8 @@ main:
     url: /
   - title: AI-NEWS
     url: /ai-news/
+  - title: AX-DOCS
+    url: /ax-docs/
   - title: Tags
     url: /tags/
   - title: About
