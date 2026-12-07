@@ -1,10 +1,10 @@
 {% comment %}
   Activity grid ("잔디"): one cell per day, filled on days an entry was published.
-  Counts posts, study notes and AX docs. The daily AI news is automated, so it is left out.
+  Counts posts, study notes, AX docs and the daily AI news.
   Entry dates are written at build time; the grid itself is drawn in the browser so that
   "today" stays correct between builds.
 {% endcomment %}
-{% assign entries = site.posts | concat: site.study | concat: site.ax %}
+{% assign entries = site.posts | concat: site.study | concat: site.ax | concat: site.news %}
 <div class="activity" data-weeks="16">
   <p class="activity__title">Activity</p>
   <div class="activity__months" aria-hidden="true"></div>
