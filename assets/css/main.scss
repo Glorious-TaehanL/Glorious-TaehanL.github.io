@@ -105,3 +105,51 @@ $right-sidebar-width-wide: 260px;
     a:hover { color: $link-color; border-color: $link-color; }
   }
 }
+
+// Activity grid under the sidebar profile: 7 rows (Sun-Sat), one column per week.
+.activity {
+  $cell: 9px;
+  $gap: 2px;
+
+  clear: both;
+  margin: 1.25em 0 1em;
+  font-family: $sans-serif;
+
+  &__title { margin: 0 0 0.4em; font-size: 0.7rem; font-weight: bold; color: $muted-text-color; }
+
+  &__months,
+  &__grid {
+    display: grid;
+    grid-auto-columns: $cell;
+    column-gap: $gap;
+  }
+
+  &__months {
+    margin-bottom: 3px;
+    font-size: 0.5rem;
+    line-height: 1;
+    color: $muted-text-color;
+    span { grid-row: 1; white-space: nowrap; }
+  }
+
+  &__grid { grid-template-rows: repeat(7, $cell); row-gap: $gap; }
+
+  &__cell {
+    display: block;
+    width: $cell;
+    height: $cell;
+    border-radius: 2px;
+    background: rgba($text-color, 0.09);
+
+    &--1 { background: rgba($link-color, 0.6); }
+    &--2 { background: rgba($link-color, 0.82); }
+    &--3 { background: $link-color; }
+  }
+  a.activity__cell:hover { outline: 1px solid $text-color; }
+
+  .sidebar &__summary,
+  &__summary { margin: 0.6em 0 0; font-size: 0.58rem; color: $muted-text-color; }
+}
+
+// The theme styles every sidebar child as visible text, including inline scripts.
+.sidebar script { display: none; }

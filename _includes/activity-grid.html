@@ -1,0 +1,63 @@
+{% comment %}
+  Activity grid ("잔디"): one cell per day, filled on days an entry was published.
+  Counts posts, study notes and AX docs. The daily AI news is automated, so it is left out.
+  Entry dates are written at build time; the grid itself is drawn in the browser so that
+  "today" stays correct between builds.
+{% endcomment %}
+{% assign entries = site.posts | concat: site.study | concat: site.ax %}
+<div class="activity" data-weeks="16">
+  <p class="activity__title">Activity</p>
+  <div class="activity__months" aria-hidden="true"></div>
+  <div class="activity__grid" role="img" aria-label="Days with published entries"></div>
+  <p class="activity__summary"></p>
+  <script type="application/json" class="activity__data">[{% for e in entries %}{"d":{{ e.date | date: "%Y-%m-%d" | jsonify }},"t":{{ e.title | jsonify }},"u":{{ e.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</div>
+<script>
+(function () {
+  var roots = document.querySelectorAll('.activity:not([data-ready])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-ready', '1');
+    var weeks = parseInt(root.getAttribute('data-weeks'), 10) || 17;
+    var entries = JSON.parse(root.querySelector('.activity__data').textContent);
+    var byDay = {};
+    entries.forEach(function (e) { (byDay[e.d] = byDay[e.d] || []).push(e); });
+
+    // "Today" in the blog's time zone (Asia/Seoul), as a UTC-midnight date for safe day math.
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+    var today = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    var DAY = 86400000;
+    var start = new Date(today.getTime() - (today.getUTCDay() + (weeks - 1) * 7) * DAY); // Sunday of the first column
+    var key = function (d) { return d.toISOString().slice(0, 10); };
+
+    var grid = root.querySelector('.activity__grid');
+    var months = root.querySelector('.activity__months');
+    var names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var total = 0, activeDays = 0, lastMonth = -1;
+
+    for (var w = 0; w < weeks; w++) {
+      var first = new Date(start.getTime() + w * 7 * DAY);
+      if (first.getUTCMonth() !== lastMonth && (w === 0 || first.getUTCDate() <= 7)) {
+        var m = document.createElement('span');
+        m.textContent = names[first.getUTCMonth()];
+        m.style.gridColumn = String(w + 1);
+        months.appendChild(m);
+        lastMonth = first.getUTCMonth();
+      }
+      for (var d = 0; d < 7; d++) {
+        var day = new Date(first.getTime() + d * DAY);
+        if (day > today) break;
+        var k = key(day), items = byDay[k] || [], n = items.length;
+        var cell = document.createElement(n ? 'a' : 'span');
+        cell.className = 'activity__cell activity__cell--' + Math.min(n, 3);
+        cell.style.gridColumn = String(w + 1);
+        cell.style.gridRow = String(d + 1);
+        cell.title = n ? k + ' · ' + items.map(function (i) { return i.t; }).join(' / ') : k;
+        if (n) { cell.href = items[0].u; total += n; activeDays++; }
+        grid.appendChild(cell);
+      }
+    }
+    root.querySelector('.activity__summary').textContent =
+      total + (total === 1 ? ' entry' : ' entries') + ' on ' + activeDays + (activeDays === 1 ? ' day' : ' days') + ' · last ' + weeks + ' weeks';
+  });
+})();
+</script>

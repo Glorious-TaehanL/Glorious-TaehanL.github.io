@@ -1,12 +1,14 @@
 {% comment %}
   Theme's sidebar.html (Minimal Mistakes 4.28.1) plus one addition:
-  pages with `study_tree: true` get the study topic tree.
+  pages with `study_tree: true` get the study topic tree, and every
+  sidebar ends with the activity grid.
 {% endcomment %}
 {% assign locale = include.locale | default: site.locale %}
 {% if page.author_profile or layout.author_profile or page.sidebar or page.study_tree %}
   <div class="sidebar sticky">
   {% if page.author_profile or layout.author_profile %}{% include author-profile.html locale=locale %}{% endif %}
   {% if page.study_tree %}{% include study-tree.html %}{% endif %}
+  {% include activity-grid.html %}
   {% if page.sidebar %}
     {% for s in page.sidebar %}
       {% if s.image %}
