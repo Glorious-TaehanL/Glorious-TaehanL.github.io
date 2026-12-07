@@ -1,6 +1,8 @@
 main:
   - title: Posts
     url: /
+  - title: STUDY
+    url: /study/
   - title: AI-NEWS
     url: /ai-news/
   - title: AX-DOCS

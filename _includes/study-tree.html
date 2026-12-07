@@ -1,0 +1,32 @@
+{% comment %}
+  Study tree: topic -> note -> keywords. Built from each note's front matter
+  (`topic`, `order`, `short_title`, `keywords`), so adding a file is enough.
+{% endcomment %}
+{% assign topics = site.study | group_by: "topic" | sort: "name" %}
+<nav class="study-tree" aria-label="Study topics">
+  <a class="study-tree__home{% if page.url == '/study/' %} is-current{% endif %}" href="{{ '/study/' | relative_url }}">Study</a>
+  {% for topic in topics %}
+    {% assign notes = topic.items | sort: "order" %}
+    <details class="study-tree__topic"{% if page.topic == topic.name or page.url == '/study/' %} open{% endif %}>
+      <summary>{{ topic.name }} <span class="study-tree__count">{{ notes.size }}</span></summary>
+      <ul>
+        {% for note in notes %}
+          <li>
+            <a class="study-tree__note{% if note.url == page.url %} is-current{% endif %}" href="{{ note.url | relative_url }}">{{ note.short_title | default: note.title }}</a>
+            {% if note.keywords %}
+              <ul class="study-tree__keywords">
+                {% for kw in note.keywords %}
+                  {% if kw.name %}
+                    <li><a href="{{ note.url | relative_url }}{% if kw.anchor %}#{{ kw.anchor }}{% endif %}">{{ kw.name }}</a></li>
+                  {% else %}
+                    <li><a href="{{ note.url | relative_url }}">{{ kw }}</a></li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</nav>

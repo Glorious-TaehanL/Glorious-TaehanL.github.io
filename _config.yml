@@ -51,9 +51,12 @@ collections:
   ax:
     output: true
     permalink: /ax-docs/:name/
+  study:
+    output: true
+    permalink: /study/:path/
 
 feed:
-  collections: [news]
+  collections: [news, study]
 
 plugins:
   - jekyll-remote-theme
@@ -61,6 +64,7 @@ plugins:
   - jekyll-paginate
   - jekyll-feed
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 tag_archive:
   type: liquid
@@ -94,6 +98,17 @@ defaults:
       author_profile: true
       show_date: true
       read_time: false
+      toc: true
+      toc_sticky: true
+      toc_label: 목차
+      share: false
+  - scope: { path: "", type: study }
+    values:
+      layout: single
+      author_profile: false
+      study_tree: true
+      show_date: true
+      read_time: true
       toc: true
       toc_sticky: true
       toc_label: 목차

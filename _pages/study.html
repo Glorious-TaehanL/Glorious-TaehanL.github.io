@@ -1,0 +1,29 @@
+---
+title: STUDY
+layout: single
+permalink: /study/
+classes: section-index
+author_profile: false
+study_tree: true
+toc: false
+---
+<p class="section-desc">Study notes, grouped by topic. Pick a topic or keyword from the tree on the left.</p>
+
+{% assign topics = site.study | group_by: "topic" | sort: "name" %}
+{% for topic in topics %}
+  {% assign notes = topic.items | sort: "order" %}
+  <h2 class="study-index__topic">{{ topic.name }}</h2>
+  <ul class="study-index__list">
+    {% for note in notes %}
+      <li>
+        <a class="study-index__title" href="{{ note.url | relative_url }}">{{ note.title }}</a>
+        <span class="study-index__date">{{ note.date | date: "%Y.%m.%d" }}</span>
+        {% if note.keywords %}
+          <p class="study-index__keywords">
+            {% for kw in note.keywords %}<a href="{{ note.url | relative_url }}{% if kw.anchor %}#{{ kw.anchor }}{% endif %}">{{ kw.name | default: kw }}</a>{% endfor %}
+          </p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endfor %}

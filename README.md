@@ -21,6 +21,27 @@ Body (the first paragraph is used as the excerpt in the post list)
 - Add `published: false` to the front matter to keep a draft offline.
 - Add `toc: false` to turn off the table of contents for one post.
 
+## Writing a study note
+
+Study notes live in their own collection and show up under the STUDY tab, not in the post list. Add `_study/<topic-folder>/NN-slug.md`; the path becomes the URL (`/study/<topic-folder>/NN-slug/`).
+
+```markdown
+---
+title: "분산처리 공부 2일차: ..."
+short_title: "2일차 · 복제"        # label in the left tree
+date: 2026-12-08 21:00:00 +0900
+topic: 분산처리                    # top level of the tree; same value groups notes together
+order: 2                          # position inside the topic
+keywords:                         # leaves of the tree
+  - { name: 리더 복제, anchor: leader-replication }
+  - 정족수                         # a plain string links to the top of the note
+---
+
+## 리더 복제 {#leader-replication}
+```
+
+The tree in the left sidebar (topic → note → keywords) is built from this front matter, so nothing else needs editing. A keyword's `anchor` must match a `{#id}` on a heading in the note.
+
 ## Local preview
 
 ```sh
@@ -39,6 +60,9 @@ The theme is [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/), 
 |---|---|
 | `_config.yml` | Site title, theme skin (`minimal_mistakes_skin`), sidebar profile |
 | `_posts/` | Posts |
-| `_pages/` | About, tags, 404 |
+| `_study/` | Study notes, one folder per topic |
+| `_news/`, `_ax/` | Daily AI news, AX docs |
+| `_includes/` | Sidebar override and the study tree |
+| `_pages/` | Section index pages, about, tags, 404 |
 | `_data/navigation.yml` | Top menu |
 | `assets/img/` | Images for posts |
