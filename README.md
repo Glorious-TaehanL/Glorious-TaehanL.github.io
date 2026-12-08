@@ -32,7 +32,7 @@ short_title: "2일차 · 복제"        # label in the left tree
 date: 2026-12-08 21:00:00 +0900
 topic: 분산처리                    # top level of the tree; same value groups notes together
 order: 2                          # position inside the topic
-keywords:                         # leaves of the tree
+keywords:                         # chips on the /study/ index page
   - { name: 리더 복제, anchor: leader-replication }
   - 정족수                         # a plain string links to the top of the note
 ---
@@ -40,7 +40,7 @@ keywords:                         # leaves of the tree
 ## 리더 복제 {#leader-replication}
 ```
 
-The tree in the left sidebar (topic → note → keywords) is built from this front matter, so nothing else needs editing. A keyword's `anchor` must match a `{#id}` on a heading in the note.
+The tree in the left sidebar (topic → note) and the keyword chips on the `/study/` page are built from this front matter, so nothing else needs editing. A keyword's `anchor` must match a `{#id}` on a heading in the note.
 
 ## Local preview
 

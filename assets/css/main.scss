@@ -66,21 +66,12 @@ $right-sidebar-width-wide: 260px;
       padding: 0.25em 0;
     }
     > ul { margin: 0.25em 0 0 0.35em; padding-left: 0.75em; border-left: 1px solid $border-color; }
-    > ul > li { margin-bottom: 0.6em; }
+    > ul > li { margin-bottom: 0.2em; }
   }
 
   &__count { color: $muted-text-color; font-weight: normal; font-size: 0.65rem; }
   &__note { display: block; padding: 0.15em 0; font-size: 0.75rem; }
   &__note.is-current, &__home.is-current { color: $link-color; font-weight: bold; }
-
-  &__keywords {
-    margin: 0.15em 0 0 0.25em !important;
-    padding-left: 0.75em !important;
-    border-left: 1px solid $border-color;
-    color: $muted-text-color;
-
-    li { padding: 0.12em 0; font-size: 0.68rem; }
-  }
 }
 
 .page__content {
