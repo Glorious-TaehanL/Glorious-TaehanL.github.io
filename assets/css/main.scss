@@ -144,3 +144,10 @@ $right-sidebar-width-wide: 260px;
 
 // The theme styles every sidebar child as visible text, including inline scripts.
 .sidebar script { display: none; }
+
+// Study roadmap table: finished days are emphasised.
+.page__content table.roadmap {
+  td:first-child { white-space: nowrap; text-align: center; }
+  td:last-child { white-space: nowrap; color: $muted-text-color; }
+  tr.is-done td:last-child { color: $link-color; }
+}
